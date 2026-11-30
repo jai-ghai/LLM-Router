@@ -531,6 +531,21 @@ def test_label_catalog_tiers_splits_by_model_count_thirds() -> None:
     assert by_id["m8"] == "large"
 
 
+def test_a_batch_endpoint_takes_its_live_models_tier() -> None:
+    from gradist.catalog import label_catalog_tiers
+
+    catalog = ModelCatalog(
+        entries=tuple(CatalogEntry(f"m{i}", "g", "UNREVIEWED", cost=float(i)) for i in range(9))
+        + (
+            CatalogEntry("m8:batch", "g", "UNREVIEWED", cost=4.0),
+            CatalogEntry("orphan:batch", "g", "UNREVIEWED", cost=8.5),
+        )
+    )
+    by_id = {e.id: e.tier for e in label_catalog_tiers(catalog, ["small", "medium", "large"]).entries}
+    assert by_id["m8:batch"] == by_id["m8"] == "large"
+    assert by_id["orphan:batch"] == "large"
+
+
 def test_pick_from_pool_empty_selection_raises_not_all() -> None:
     with pytest.raises(RuleError, match=r"selected=\[\]"):
         CATALOG.pick_from_pool(selected=set(), optimize_for="cost")

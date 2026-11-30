@@ -53,6 +53,9 @@ PRICE_CEILING = 0.1
 CONTEXT_FLOOR = 8_000
 CONTEXT_CEILING = 1_000_000
 QUALITY_SKILLS = ("reasoning", "writing")
+TIE_MARGIN = 0.01
+"""Fits closer than this to the best are a tie, and the cheapest of them wins: the skill
+estimates behind a fit are not precise to the third decimal."""
 
 
 @dataclass(frozen=True)
@@ -197,7 +200,8 @@ def rank_by_fit(
     difficulty: float | None = None,
     similar: Mapping[str, float] | None = None,
 ) -> tuple[list[CatalogEntry], dict[str, Fit], str]:
-    """Candidates best fit first (cost, then id, break ties), their fits, and a note on how."""
+    """Candidates best fit first, their fits, and a note on how. Candidates within TIE_MARGIN
+    of the best fit come first cheapest-first; cost, then id, break exact ties further down."""
     fits = {
         e.id: fit(
             e,
@@ -212,6 +216,10 @@ def rank_by_fit(
         for e in candidates
     }
     ranked = sorted(candidates, key=lambda e: (-fits[e.id].score, e.cost, e.id))
+    if ranked:
+        best = fits[ranked[0].id].score
+        tied = [e for e in ranked if best - fits[e.id].score < TIE_MARGIN]
+        ranked = sorted(tied, key=lambda e: (e.cost, -fits[e.id].score, e.id)) + ranked[len(tied):]
     q, lam = MODE_WEIGHTS[mode]
     needed = [s for s in SKILLS if needs.get(s, 0.0) > 0]
     weight = f"{q:g}" if difficulty is None else f"{q:g} × {difficulty_factor(difficulty):.2f} (difficulty {difficulty:.2f})"

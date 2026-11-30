@@ -76,7 +76,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-6.2-sol-pro:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -106,7 +106,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-6.2-sol:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -151,7 +151,7 @@ catalog:
   supports_structured_output: true
 - id: gemini-4-hydrogen:batch
   provider: google
-  tier: medium
+  tier: large
   cost: 0.00075
   supports_image: true
   supports_video: true
@@ -181,7 +181,7 @@ catalog:
   supports_structured_output: true
 - id: gemini-4-carbon:batch
   provider: google
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: true
@@ -361,7 +361,7 @@ catalog:
   supports_structured_output: true
 - id: gemini-4-argon:batch
   provider: google
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: true
@@ -451,7 +451,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-6.1-sol-pro:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -481,7 +481,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-6.1-sol:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -511,7 +511,7 @@ catalog:
   supports_structured_output: true
 - id: claude-sonnet-5.5:batch
   provider: anthropic
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -616,7 +616,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-6-sol-pro:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -646,7 +646,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-6-sol:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -811,7 +811,7 @@ catalog:
   supports_structured_output: true
 - id: qwen3.8-max-0902:batch
   provider: qwen
-  tier: medium
+  tier: large
   cost: 0.00115
   supports_image: true
   supports_video: true
@@ -1126,7 +1126,7 @@ catalog:
   supports_structured_output: true
 - id: gemini-3.5-flash-lite:batch
   provider: google
-  tier: small
+  tier: medium
   cost: 0.00015
   supports_image: true
   supports_video: true
@@ -1216,7 +1216,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-5.6-terra-pro:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -1246,7 +1246,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-5.6-terra:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -1336,7 +1336,7 @@ catalog:
   supports_structured_output: true
 - id: claude-sonnet-5:batch
   provider: anthropic
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -1441,7 +1441,7 @@ catalog:
   supports_structured_output: true
 - id: qwen3.7-plus:batch
   provider: qwen
-  tier: small
+  tier: medium
   cost: 0.00023
   supports_image: true
   supports_video: false
@@ -1516,7 +1516,7 @@ catalog:
   supports_structured_output: true
 - id: gemini-3.5-flash:batch
   provider: google
-  tier: medium
+  tier: large
   cost: 0.00075
   supports_image: true
   supports_video: true
@@ -1591,7 +1591,7 @@ catalog:
   supports_structured_output: true
 - id: mistral-medium-3-5:batch
   provider: mistralai
-  tier: medium
+  tier: large
   cost: 0.00075
   supports_image: true
   supports_video: false
@@ -2041,7 +2041,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-5.4:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.00125
   supports_image: true
   supports_video: false
@@ -2191,7 +2191,7 @@ catalog:
   supports_structured_output: true
 - id: gemini-3.1-pro-preview:batch
   provider: google
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: true
@@ -2371,7 +2371,7 @@ catalog:
   supports_structured_output: true
 - id: gemini-3-flash-preview:batch
   provider: google
-  tier: small
+  tier: medium
   cost: 0.00025
   supports_image: true
   supports_video: true
@@ -2446,7 +2446,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-5.2:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.000875
   supports_image: true
   supports_video: false
@@ -3434,7 +3434,7 @@ catalog:
   supports_structured_output: true
 - id: o3:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -3479,7 +3479,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-4.1:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.001
   supports_image: true
   supports_video: false
@@ -3509,7 +3509,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-4.1-mini:batch
   provider: openai
-  tier: small
+  tier: medium
   cost: 0.0002
   supports_image: true
   supports_video: false
@@ -4003,7 +4003,7 @@ catalog:
   supports_structured_output: true
 - id: gpt-4o:batch
   provider: openai
-  tier: medium
+  tier: large
   cost: 0.00125
   supports_image: true
   supports_video: false
@@ -4198,7 +4198,7 @@ catalog:
   supports_structured_output: true
 - id: kimi-k3.1-pro:batch
   provider: moonshotai
-  tier: medium
+  tier: small
   cost: 0.000372
   supports_image: true
   supports_video: true
@@ -4453,7 +4453,7 @@ catalog:
   supports_structured_output: true
 - id: glm-5.3:batch
   provider: z-ai
-  tier: medium
+  tier: small
   cost: 0.00028
   supports_image: false
   supports_video: false
@@ -4543,7 +4543,7 @@ catalog:
   supports_structured_output: true
 - id: muse-glimmer-30b:batch
   provider: meta
-  tier: small
+  tier: medium
   cost: 0.00024
   supports_image: true
   supports_video: false
@@ -4588,7 +4588,7 @@ catalog:
   supports_structured_output: true
 - id: kimi-k3:batch
   provider: moonshotai
-  tier: large
+  tier: small
   cost: 0.00228
   supports_image: true
   supports_video: true
@@ -4723,7 +4723,7 @@ catalog:
   supports_structured_output: true
 - id: minimax-m3:batch
   provider: minimax
-  tier: small
+  tier: medium
   cost: 0.000224
   supports_image: true
   supports_video: true

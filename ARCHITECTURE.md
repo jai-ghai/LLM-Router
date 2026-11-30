@@ -113,7 +113,9 @@ flowchart TD
    Before ranking, an audio need of 0.6 or more drops models that cannot hear, `deadline=now`
    drops `:batch` endpoints, and video requests drop `:free` tiers unless
    `GRADIST_FREE_MODELS_FOR_VIDEO=1`. Each of these filters keeps the whole pool, with a note,
-   rather than empty it.
+   rather than empty it. Fits within 0.01 of the best are a tie, and the cheapest of them wins.
+   Catalog tiers come from cost thirds (`label-tiers`), except that a `:batch` endpoint takes its
+   live model's tier: it is the same model, and its lower price already counts in the fit.
    For video, the clip's **profile** (`video_profile.py`, read once per file and cached by
    hash) makes the needs depend on the clip and not only on the request text:
    - speech share and singing set the audio need;

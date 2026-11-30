@@ -1,7 +1,15 @@
 from __future__ import annotations
 
 from gradist.catalog import CatalogEntry, ModelCatalog
-from gradist.fit import ESTIMATE_TRUST, CatalogScale, describe_fit, enough_skill, fit, model_skills
+from gradist.fit import (
+    ESTIMATE_TRUST,
+    TIE_MARGIN,
+    CatalogScale,
+    describe_fit,
+    enough_skill,
+    fit,
+    model_skills,
+)
 from gradist.skills import SKILLS, SkillNeeds
 
 RANKS = {"small": 0, "medium": 1, "large": 2}
@@ -167,6 +175,24 @@ def test_deadline_now_drops_batch_endpoints() -> None:
     assert now.note is not None and "batch endpoint" in now.note
     only_batch = ModelCatalog(entries=(entry("m:batch", 0.0001),))
     assert only_batch.pick_ranked("small", RANKS, deadline="now").ranked[0].id == "m:batch"
+
+
+def test_a_near_tie_goes_to_the_cheaper_model_but_a_clear_lead_does_not() -> None:
+    def pick(cheaper_capability: float) -> tuple[str, float]:
+        catalog = ModelCatalog(
+            entries=(
+                entry("pricier", 0.0011, capability=61.4, capability_source="measured"),
+                entry("cheaper", 0.001, capability=cheaper_capability, capability_source="measured"),
+            )
+        )
+        ranking = catalog.pick_ranked("small", RANKS, optimize_for="balanced", needs=needs(video=1.0))
+        gap = ranking.fits["pricier"].score - ranking.fits["cheaper"].score
+        return ranking.ranked[0].id, gap
+
+    winner, gap = pick(60.0)
+    assert 0 < gap < TIE_MARGIN and winner == "cheaper"
+    winner, gap = pick(50.0)
+    assert gap > TIE_MARGIN and winner == "pricier"
 
 
 def test_exclude_free_drops_free_tiers() -> None:

@@ -612,6 +612,9 @@ def label_catalog_tiers(
     `tier_names` must be cheapest→expensive declaration order (e.g. small, medium, large).
     Models are sorted by cost; the cheapest third get `tier_names[0]`, the expensive third
     get `tier_names[-1]`. By default only UNREVIEWED / previous heuristic rows are rewritten.
+
+    A `:batch` entry whose live model is in the catalog takes the live model's tier: it is the
+    same model at half price, and the price already counts in the fit.
     """
     if not tier_names:
         raise RuleError("label_catalog_tiers needs at least one tier name")
@@ -627,6 +630,10 @@ def label_catalog_tiers(
         index = cost_first_index[e.cost]
         bucket = min(len(tier_names) - 1, int(index * len(tier_names) / n)) if n else 0
         id_to_tier[e.id] = tier_names[bucket]
+    for e in ranked:
+        live = e.id.removesuffix(":batch")
+        if e.is_batch and live in id_to_tier:
+            id_to_tier[e.id] = id_to_tier[live]
 
     entries: list[CatalogEntry] = []
     for e in catalog.entries:
